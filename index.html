@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talita • Portfólio de Viagens & TikTok</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Editorial Serif) & Plus Jakarta Sans (Clean Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF7F2',
+                        terracotta: '#D97762',
+                        terracottaDark: '#C1624E',
+                        blush: '#E8C5C0',
+                        sage: '#8A9A86',
+                        sageLight: '#E9EFE7',
+                        espresso: '#2D2926',
+                        espressoLight: '#5C544E',
+                        sand: '#EFE9E1'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle animations and utilities */
+        body {
+            background-color: #FAF7F2;
+            color: #2D2926;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .aspect-tiktok {
+            aspect-ratio: 9 / 16;
+        }
+
+        /* Subtle grain/warm overlay for luxury editorial feel */
+        .editorial-card-overlay {
+            background: linear-gradient(180deg, rgba(45,41,38,0.08) 0%, rgba(45,41,38,0.18) 45%, rgba(45,41,38,0.82) 100%);
+        }
+
+        /* Smooth fade-in for filtered items */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Glassmorphism pill for TikTok overlays */
+        .glass-pill {
+            background: rgba(250, 247, 242, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        /* Toast notification transition */
+        #toast {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-blush selection:text-espresso">
+
+    <!-- Header / Barra de Navegação Minimalista -->
+    <header class="sticky top-0 z-40 w-full bg-cream/90 backdrop-blur-md border-b border-sand transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Logo Editorial -->
+            <a href="#inicio" class="font-serif text-2xl font-semibold tracking-tight text-espresso flex items-center gap-1.5">
+                <span>Talita</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-terracotta mt-2"></span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-espressoLight">
+                <a href="#inicio" class="hover:text-terracotta transition-colors">Início</a>
+                <a href="#campanhas" class="hover:text-terracotta transition-colors">Campanhas</a>
+                <a href="#galeria" class="hover:text-terracotta transition-colors">Parcerias</a>
+                <a href="#contato" class="px-5 py-2.5 rounded-full bg-espresso text-cream hover:bg-terracotta transition-colors shadow-sm">
+                    Contato
+                </a>
+            </nav>
+
+            <!-- Mobile Quick Action + Menu Toggle -->
+            <div class="flex md:hidden items-center gap-2">
+                <a href="#contato" class="text-xs font-medium px-3.5 py-2 rounded-full bg-terracotta/15 text-terracottaDark hover:bg-terracotta hover:text-cream transition-colors">
+                    Contato
+                </a>
+                <button id="mobileMenuBtn" aria-label="Abrir menu" class="p-2 rounded-full text-espresso hover:bg-sand transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-cream border-b border-sand px-4 pt-2 pb-5 shadow-sm">
+            <nav class="flex flex-col space-y-3 text-base font-medium text-espresso">
+                <a href="#inicio" class="mobile-link py-2 px-3 rounded-xl hover:bg-sand/70 transition-colors">Início</a>
+                <a href="#campanhas" class="mobile-link py-2 px-3 rounded-xl hover:bg-sand/70 transition-colors">Campanhas em Destaque</a>
+                <a href="#galeria" class="mobile-link py-2 px-3 rounded-xl hover:bg-sand/70 transition-colors">Parcerias & Vídeos</a>
+                <a href="#contato" class="mobile-link py-2 px-3 rounded-xl bg-espresso text-cream text-center mt-2">Fazer Parceria</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="inicio" class="relative overflow-hidden pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6">
+            <!-- Decorative subtle ambient shapes -->
+            <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-blush/35 blur-3xl"></div>
+            <div class="pointer-events-none absolute top-40 -left-24 w-64 h-64 rounded-full bg-sageLight blur-3xl"></div>
+
+            <div class="relative max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                <!-- Profile Image / Travel Aesthetic Frame -->
+                <div class="relative shrink-0">
+                    <div class="w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-full p-2 bg-white shadow-lg border border-sand">
+                        <img 
+                            src="./talita.jpeg" 
+                            alt="Talita - Viagens e Lifestyle" 
+                            class="w-full h-full object-cover rounded-full"
+                            onerror="this.src='https://placehold.co/600x600/E8C5C0/2D2926?text=Talita';"
+                        >
+                    </div>
+                    <!-- Floating badge -->
+                    <div class="absolute -bottom-2 right-0 sm:right-2 glass-pill border border-white/80 shadow-md rounded-full px-3.5 py-1.5 flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-terracotta" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+                        </svg>
+                        <span class="text-xs font-semibold text-espresso tracking-wide">Viagens & UGC</span>
+                    </div>
+                </div>
+
+                <!-- Hero Text Content -->
+                <div class="text-center md:text-left max-w-xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sageLight text-sage text-xs font-semibold tracking-wider uppercase mb-4">
+                        <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+                        Portfólio TikTok • 2026
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-espresso leading-tight tracking-tight">
+                        Talita
+                    </h1>
+                    <p class="font-serif italic text-lg sm:text-xl text-terracotta mt-1.5 mb-4">
+                        Criadora de Conteúdo de Viagens & Lifestyle
+                    </p>
+
+                    <p class="text-espressoLight text-sm sm:text-base leading-relaxed mb-7">
+                        Transformo destinos, hospedagens e experiências em vídeos curtos autênticos e inspiradores. Storytelling visual leve, feminino e estratégico para conectar marcas a viajantes apaixonados.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3">
+                        <a href="#campanhas" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-terracotta transition-all duration-300 shadow-md flex items-center justify-center gap-2">
+                            <span>Ver Campanhas</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+                        <a href="#contato" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white text-espresso border border-sand text-sm font-medium hover:border-terracotta hover:text-terracotta transition-all duration-300 shadow-sm flex items-center justify-center gap-2">
+                            <span>Fazer Parceria</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Subtle Metric Badges -->
+                    <div class="mt-8 pt-6 border-t border-sand flex flex-wrap items-center justify-center md:justify-start gap-4 sm:gap-6 text-xs sm:text-sm text-espressoLight">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-full bg-blush/40 flex items-center justify-center text-terracotta font-semibold">18</span>
+                            <span>Vídeos em Destaque</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-full bg-sageLight flex items-center justify-center text-sage">
+                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                </svg>
+                            </span>
+                            <span>Grandes Marcas</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-full bg-sand flex items-center justify-center text-espresso">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/>
+                                </svg>
+                            </span>
+                            <span>Foco em Viagens</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Campanhas (Destaque Especial) -->
+        <section id="campanhas" class="py-12 sm:py-16 px-4 sm:px-6 bg-white/60 border-y border-sand">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">Destaque Especial</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mt-2">
+                        Campanhas de Grandes Marcas
+                    </h2>
+                    <p class="text-sm sm:text-base text-espressoLight mt-2">
+                        Projetos oficiais criados com storytelling criativo e alta identificação com o público. Clique para assistir diretamente no TikTok.
+                    </p>
+                </div>
+
+                <!-- 3 Featured Brand Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-7 max-w-5xl mx-auto">
+                    
+                    <!-- Faber-Castell -->
+                    <a href="https://vt.tiktok.com/ZSGcCq633/" target="_blank" rel="noopener noreferrer" 
+                       class="group relative aspect-tiktok rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 border border-sand bg-sand">
+                        <img 
+                            src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=700&q=80" 
+                            data-tiktok-cover="https://vt.tiktok.com/ZSGcCq633/"
+                            data-fallback-cover="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=700&q=80"
+                            alt="Campanha Faber-Castell - Talita" 
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            onerror="this.onerror=null;this.src=this.dataset.fallbackCover;"
+                        >
+                        <div class="absolute inset-0 editorial-card-overlay"></div>
+
+                        <!-- Top Brand Badge -->
+                        <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+                            <span class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-espresso shadow-sm">
+                                Campanha Oficial
+                            </span>
+                            <span class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <!-- Center Play Button -->
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-cream/90 text-espresso flex items-center justify-center shadow-lg transform transition-all duration-300 group-hover:scale-110 group-hover:bg-terracotta group-hover:text-cream">
+                                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Details -->
+                        <div class="absolute bottom-5 left-5 right-5 text-cream">
+                            <h3 class="font-serif text-2xl font-semibold">Faber-Castell</h3>
+                            <p class="text-xs text-cream/85 mt-1 mb-3">Criatividade & Diário de Viagem</p>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-blush group-hover:text-white transition-colors">
+                                Assistir no TikTok
+                                <svg class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- Netflix -->
+                    <a href="https://vt.tiktok.com/ZSGcCV1tT/" target="_blank" rel="noopener noreferrer" 
+                       class="group relative aspect-tiktok rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 border border-sand bg-sand">
+                        <img 
+                            src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=80" 
+                            data-tiktok-cover="https://vt.tiktok.com/ZSGcCV1tT/"
+                            data-fallback-cover="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=80"
+                            alt="Campanha Netflix - Talita" 
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            onerror="this.onerror=null;this.src=this.dataset.fallbackCover;"
+                        >
+                        <div class="absolute inset-0 editorial-card-overlay"></div>
+
+                        <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+                            <span class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-espresso shadow-sm">
+                                Campanha Oficial
+                            </span>
+                            <span class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-cream/90 text-espresso flex items-center justify-center shadow-lg transform transition-all duration-300 group-hover:scale-110 group-hover:bg-terracotta group-hover:text-cream">
+                                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="absolute bottom-5 left-5 right-5 text-cream">
+                            <h3 class="font-serif text-2xl font-semibold">Netflix</h3>
+                            <p class="text-xs text-cream/85 mt-1 mb-3">Entretenimento & Lifestyle</p>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-blush group-hover:text-white transition-colors">
+                                Assistir no TikTok
+                                <svg class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- Britânia -->
+                    <a href="https://vt.tiktok.com/ZSGcC39yK/" target="_blank" rel="noopener noreferrer" 
+                       class="group relative aspect-tiktok rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 border border-sand bg-sand">
+                        <img 
+                            src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=700&q=80" 
+                            data-tiktok-cover="https://vt.tiktok.com/ZSGcC39yK/"
+                            data-fallback-cover="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=700&q=80"
+                            alt="Campanha Britânia - Talita" 
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            onerror="this.onerror=null;this.src=this.dataset.fallbackCover;"
+                        >
+                        <div class="absolute inset-0 editorial-card-overlay"></div>
+
+                        <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+                            <span class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-espresso shadow-sm">
+                                Campanha Oficial
+                            </span>
+                            <span class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-cream/90 text-espresso flex items-center justify-center shadow-lg transform transition-all duration-300 group-hover:scale-110 group-hover:bg-terracotta group-hover:text-cream">
+                                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="absolute bottom-5 left-5 right-5 text-cream">
+                            <h3 class="font-serif text-2xl font-semibold">Britânia</h3>
+                            <p class="text-xs text-cream/85 mt-1 mb-3">Experiência & Praticidade</p>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-blush group-hover:text-white transition-colors">
+                                Assistir no TikTok
+                                <svg class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Parcerias & Galeria Interativa Completa -->
+        <section id="galeria" class="py-14 sm:py-20 px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-sage">Galeria TikTok</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mt-2">
+                            Parcerias & Vídeos
+                        </h2>
+                        <p class="text-sm sm:text-base text-espressoLight mt-2 max-w-xl">
+                            Explore todos os conteúdos produzidos em viagens, experiências e parcerias com marcas.
+                        </p>
+                    </div>
+
+                    <!-- Interactive Filter Pills -->
+                    <div class="inline-flex items-center p-1.5 rounded-full bg-sand/80 border border-sand self-start md:self-auto" role="tablist" aria-label="Filtrar vídeos">
+                        <button data-filter="todos" class="filter-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 bg-espresso text-cream shadow-sm">
+                            Todos (18)
+                        </button>
+                        <button data-filter="campanhas" class="filter-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 text-espressoLight hover:text-espresso">
+                            Campanhas (3)
+                        </button>
+                        <button data-filter="parcerias" class="filter-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 text-espressoLight hover:text-espresso">
+                            Parcerias (15)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Vertical Video Grid (2 cols on mobile, 3 on tablet, 4-5 on desktop) -->
+                <div id="videoGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-5">
+                    <!-- Rendered dynamically via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Contato / Mídia Kit -->
+        <section id="contato" class="py-14 sm:py-20 px-4 sm:px-6 bg-sand/50 border-t border-sand">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-[2rem] p-7 sm:p-12 shadow-sm border border-sand text-center relative overflow-hidden">
+                    <!-- Decorative blush corner -->
+                    <div class="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-blush/30 blur-2xl"></div>
+                    <div class="pointer-events-none absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-sageLight blur-2xl"></div>
+
+                    <div class="relative">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-blush/35 text-terracottaDark text-xs font-semibold uppercase tracking-widest mb-4">
+                            Mídia Kit & Parcerias
+                        </span>
+
+                        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mb-4">
+                            Vamos criar sua próxima campanha?
+                        </h2>
+
+                        <p class="text-sm sm:text-base text-espressoLight max-w-xl mx-auto mb-8 leading-relaxed">
+                            Aberta para parcerias com hotéis, pousadas, destinos turísticos e marcas de lifestyle que buscam vídeos verticais leves, autênticos e de alta conversão no TikTok.
+                        </p>
+
+                        <!-- Copy Email Action -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
+                            <button id="copyEmailBtn" type="button" 
+                                    class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-terracotta text-cream text-sm font-medium hover:bg-terracottaDark transition-all duration-300 shadow-md flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                </svg>
+                                <span id="copyBtnText">Copiar E-mail de Contato</span>
+                            </button>
+
+                            <a href="mailto:contato@talitaviagens.com.br" 
+                               class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-cream text-espresso border border-sand text-sm font-medium hover:border-espresso transition-colors flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                                <span>Enviar E-mail</span>
+                            </a>
+                        </div>
+
+                        <p class="text-xs text-espressoLight/80 mb-6">
+                            contato@talitaviagens.com.br
+                        </p>
+
+                        <!-- Social Icons -->
+                        <div class="flex items-center justify-center gap-4 pt-6 border-t border-sand">
+                            <!-- TikTok -->
+                            <a href="https://vt.tiktok.com/ZSGcCq633/" target="_blank" rel="noopener noreferrer" aria-label="TikTok"
+                               class="w-11 h-11 rounded-full bg-cream border border-sand flex items-center justify-center text-espresso hover:bg-espresso hover:text-cream transition-all duration-300 shadow-sm">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+                                </svg>
+                            </a>
+                            <!-- Instagram -->
+                            <a href="#contato" aria-label="Instagram"
+                               class="w-11 h-11 rounded-full bg-cream border border-sand flex items-center justify-center text-espresso hover:bg-terracotta hover:text-cream hover:border-terracotta transition-all duration-300 shadow-sm">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </a>
+                            <!-- Email / WhatsApp -->
+                            <a href="mailto:contato@talitaviagens.com.br" aria-label="E-mail"
+                               class="w-11 h-11 rounded-full bg-cream border border-sand flex items-center justify-center text-espresso hover:bg-sage hover:text-cream hover:border-sage transition-all duration-300 shadow-sm">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 text-center border-t border-sand bg-cream">
+        <p class="text-xs sm:text-sm text-espressoLight">
+            © 2026 <span class="font-serif font-semibold text-espresso">Talita</span> • Portfólio de Viagens
+        </p>
+    </footer>
+
+    <!-- Floating Back to Top Button -->
+    <button id="backToTopBtn" aria-label="Voltar ao topo"
+            class="fixed bottom-5 right-5 z-30 w-11 h-11 rounded-full bg-espresso text-cream shadow-lg flex items-center justify-center opacity-0 pointer-events-none translate-y-4 transition-all duration-300 hover:bg-terracotta">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-espresso text-cream text-xs font-medium shadow-xl opacity-0 pointer-events-none translate-y-4 flex items-center gap-2">
+        <svg class="w-4 h-4 text-sageLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+        </svg>
+        <span id="toastMessage">E-mail copiado com sucesso!</span>
+    </div>
+
+    <script>
+        // Complete portfolio data with exact TikTok URLs provided
+        const portfolioVideos = [
+            // 3 Featured Brand Campaigns
+            {
+                id: 'camp-01',
+                type: 'campanhas',
+                badge: 'Campanha',
+                title: 'Faber-Castell',
+                subtitle: 'Criatividade & Viagem',
+                url: 'https://vt.tiktok.com/ZSGcCq633/',
+                img: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=540&q=75'
+            },
+            {
+                id: 'camp-02',
+                type: 'campanhas',
+                badge: 'Campanha',
+                title: 'Netflix',
+                subtitle: 'Entretenimento & Lifestyle',
+                url: 'https://vt.tiktok.com/ZSGcCV1tT/',
+                img: 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=540&q=75'
+            },
+            {
+                id: 'camp-03',
+                type: 'campanhas',
+                badge: 'Campanha',
+                title: 'Britânia',
+                subtitle: 'Experiência & Praticidade',
+                url: 'https://vt.tiktok.com/ZSGcC39yK/',
+                img: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=540&q=75'
+            },
+            // 15 Partnership Videos (Exact URLs)
+            {
+                id: 'parc-01',
+                type: 'parcerias',
+                badge: 'Parceria',
+                title: 'Parceria #01',
+                subtitle: 'Viagem & Roteiro',
+                url: 'https://vt.tiktok.com/ZSGcQB5c8/',
+                img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=540&q=75'
+            },
+            {
+                id: 'parc-02',
+                type: 'parcerias',
+                badge: 'Parceria',
+                title: 'Parceria #02',
+                subtitle: 'Experiência & Destino',
+                url: 'https://vt.tiktok.com/ZSGcQGgaU/',
+                img: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=540&q=75'
+            },
+            {
+                id: 'parc-03',
+                type: 'parcerias',
+                badge: 'Parceria',
+                title: 'Parceria #03',
+                subtitle: 'Hospedagem & Lifestyle',
+                url: 'https://vt.tiktok.com/ZSGcQvHvB/',
+                img: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=540&q=75'
+            },
+            {
+                id: 'parc-04',
+                type: 'parcerias',
+                badge: 'Parceria',
+                title: 'Parceria #04',
+                subtitle: 'Sol, Mar & Verão',
+                url: 'https://vt.tiktok.com/ZSGcQtcYd/',
+                img: 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=540&q=75'
+            },
+            {
+                id: 'parc-05',
+                type: 'parcerias',
+                badge: 'Parceria',
+                title: 'Parceria #05',
+                subtitle: 'Dicas de Viagem',
+                url: 'https://vt.tiktok.com/ZSGcQG1HS/',
+                img: 'https://images.unsplash.com/photo-1500835556837-99ac94a94552?auto=format&fit=crop&w=540&q=75'
+            },
+            {
+                id: 'parc-06',
+                type: 'parcerias',
+                badge: 'Parceria',
+                title: 'Parceria #06',
+                subtitle: 'Roteiro Cultural',
+                url: 'https://vt.tiktok.com/ZSGcQ711N/',
+                img: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=540&q=75'
+            },
+            {
+                id: 'parc-07',
+                type: 'parcerias',
+                badge: 'Parceria',
+                title: 'Parceria #07',
+                subtitle: 'Experiência Local',
+                url: 'https://vt.tiktok.com/ZSGcC1Cnm/',
+                img: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=540&q=75'
+            },
+            {
+                id: 'parc-08',
+                type: 'parcerias',
+                badge: 'Parceria',
+                title: 'Parceria #08',
+                subtitle: 'Verão & Resort',
+                url: 'https://vt.tiktok.com/ZSGcQXmG7/',
+                img: 'https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=540&q=75'
+            },
+            {
+                id: 'parc-09',
+                type: 'parcerias',
+                badge: 'Parceria',
+                title: 'Parceria #09',
+                subtitle: 'Gastronomia & Viagem',
+                url: 'https://vt.tiktok.com/ZSGcCA7ny/',
+                img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=540&q=75'
+            },
+            {
+                id: 'parc-10',
+                type: 'parcerias',
+                badge: 'Parceria',
+                title: 'Parceria #10',
+                subtitle: 'Fim de Semana',
+                url: 'https://vt.tiktok.com/ZSGcCR5ht/',
+                img: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=540&q=75'
+            },
+            {
+                id: 'parc-11',
+                type: 'parcerias',
+                badge: 'Parceria',
+                title: 'Parceria #11',
+                subtitle: 'Destino Paradisíaco',
+                url: 'https://vt.tiktok.com/ZSGcC2fUx/',
+                img: 'https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=540&q=75'
+            },
+            {
+                id: 'parc-12',
+                type: 'parcerias',
+                badge: 'Parceria',
+                title: 'Parceria #12',
+                subtitle: 'Mala & Estilo',
+                url: 'https://vt.tiktok.com/ZSGcCUFvd/',
+                img: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=540&q=75'
+            },
+            {
+                id: 'parc-13',
+                type: 'parcerias',
+                badge: 'Parceria',
+                title: 'Parceria #13',
+                subtitle: 'Pôr do Sol & Vibe',
+                url: 'https://vt.tiktok.com/ZSGcCa5T7/',
+                img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=540&q=75'
+            },
+            {
+                id: 'parc-14',
+                type: 'parcerias',
+                badge: 'Parceria',
+                title: 'Parceria #14',
+                subtitle: 'Aventura & Natureza',
+                url: 'https://vt.tiktok.com/ZSGcCeFcu/',
+                img: 'https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=540&q=75'
+            },
+            {
+                id: 'parc-15',
+                type: 'parcerias',
+                badge: 'Parceria',
+                title: 'Parceria #15',
+                subtitle: 'Tour & Experiências',
+                url: 'https://vt.tiktok.com/ZSGcCULDg/',
+                img: 'https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=540&q=75'
+            }
+        ];
+
+        const videoGrid = document.getElementById('videoGrid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        // Render videos dynamically based on selected filter
+        function renderVideos(filter = 'todos') {
+            const filtered = filter === 'todos' 
+                ? portfolioVideos 
+                : portfolioVideos.filter(v => v.type === filter);
+
+            videoGrid.innerHTML = filtered.map((video, index) => {
+                const badgeBg = video.type === 'campanhas' 
+                    ? 'bg-terracotta text-cream' 
+                    : 'bg-cream/90 text-espresso';
+
+                return `
+                    <a href="${video.url}" target="_blank" rel="noopener noreferrer"
+                       style="animation-delay: ${index * 40}ms"
+                       class="animate-fade-up opacity-0 group relative aspect-tiktok rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-sand bg-sand block">
+                        <img src="${video.img}" alt="${video.title}" loading="lazy"
+                             data-tiktok-cover="${video.url}"
+                             data-fallback-cover="${video.img}"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                             onerror="this.onerror=null;this.src=this.dataset.fallbackCover;">
+                        <div class="absolute inset-0 editorial-card-overlay"></div>
+
+                        <!-- Badge -->
+                        <div class="absolute top-3 left-3">
+                            <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold tracking-wide shadow-sm ${badgeBg}">
+                                ${video.badge}
+                            </span>
+                        </div>
+
+                        <!-- Play Button -->
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-cream/85 text-espresso flex items-center justify-center shadow-md transform transition-all duration-300 group-hover:scale-110 group-hover:bg-terracotta group-hover:text-cream">
+                                <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Card Info -->
+                        <div class="absolute bottom-3 left-3 right-3 text-cream">
+                            <h3 class="font-serif text-sm sm:text-base font-semibold leading-tight">${video.title}</h3>
+                            <p class="text-[11px] text-cream/80 mt-0.5 truncate">${video.subtitle}</p>
+                            <div class="mt-2 inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold text-blush group-hover:text-white transition-colors">
+                                <span>Assistir no TikTok</span>
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        // Handle Filter Clicks
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-espresso', 'text-cream', 'shadow-sm');
+                    b.classList.add('text-espressoLight', 'hover:text-espresso');
+                });
+                btn.classList.add('bg-espresso', 'text-cream', 'shadow-sm');
+                btn.classList.remove('text-espressoLight', 'hover:text-espresso');
+                renderVideos(btn.dataset.filter);
+                loadTikTokCovers();
+            });
+        });
+
+        // Initial Render
+        renderVideos('todos');
+
+        const tiktokCoverCache = new Map();
+        const CACHE_PREFIX = 'tiktok-cover-v1:';
+        const CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
+
+        async function fetchWithTimeout(url, timeout = 8000) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeout);
+            try {
+                const response = await fetch(url, { signal: controller.signal });
+                if (!response.ok) throw new Error('Cover lookup failed');
+                return await response.json();
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        async function fetchTikTokCover(videoUrl) {
+            if (tiktokCoverCache.has(videoUrl)) {
+                return tiktokCoverCache.get(videoUrl);
+            }
+
+            try {
+                const cached = JSON.parse(localStorage.getItem(CACHE_PREFIX + videoUrl) || 'null');
+                if (cached && Date.now() - cached.savedAt < CACHE_TTL && cached.thumbnailUrl) {
+                    tiktokCoverCache.set(videoUrl, cached.thumbnailUrl);
+                    return cached.thumbnailUrl;
+                }
+            } catch (err) {
+                // Storage may be unavailable in privacy-focused browsers.
+            }
+
+            let thumbnailUrl = null;
+
+            try {
+                const data = await fetchWithTimeout(
+                    'https://www.tikwm.com/api/?url=' + encodeURIComponent(videoUrl) + '&hd=1',
+                    15000
+                );
+                thumbnailUrl = data.code === 0
+                    ? (data.data?.cover || data.data?.origin_cover || null)
+                    : null;
+            } catch (providerError) {
+                // Try TikTok's official oEmbed endpoint when available.
+            }
+
+            if (!thumbnailUrl) {
+            try {
+                const data = await fetchWithTimeout(
+                    'https://www.tiktok.com/oembed?url=' + encodeURIComponent(videoUrl)
+                );
+                thumbnailUrl = data.thumbnail_url || null;
+            } catch (err) {
+                try {
+                    const data = await fetchWithTimeout(
+                        'https://noembed.com/embed?url=' + encodeURIComponent(videoUrl)
+                    );
+                    thumbnailUrl = data.thumbnail_url || null;
+                } catch (fallbackError) {
+                    thumbnailUrl = null;
+                }
+            }
+            }
+
+            if (thumbnailUrl) {
+                tiktokCoverCache.set(videoUrl, thumbnailUrl);
+                try {
+                    localStorage.setItem(CACHE_PREFIX + videoUrl, JSON.stringify({
+                        savedAt: Date.now(),
+                        thumbnailUrl
+                    }));
+                } catch (err) {
+                    // The in-memory cache still keeps the cover for this session.
+                }
+            }
+
+            return thumbnailUrl;
+        }
+
+        async function loadTikTokCovers() {
+            const coverImages = [...document.querySelectorAll('[data-tiktok-cover]')]
+                .filter((img, index, images) => images.findIndex(item =>
+                    item.dataset.tiktokCover === img.dataset.tiktokCover
+                ) === index);
+
+            for (let batchStart = 0; batchStart < coverImages.length; batchStart += 4) {
+                await Promise.all(coverImages.slice(batchStart, batchStart + 4).map(async (image) => {
+                    const thumbnailUrl = await fetchTikTokCover(image.dataset.tiktokCover);
+                    if (!thumbnailUrl) return;
+
+                    document.querySelectorAll('[data-tiktok-cover]').forEach(target => {
+                        if (target.dataset.tiktokCover === image.dataset.tiktokCover) {
+                            target.src = thumbnailUrl;
+                        }
+                    });
+                }));
+            }
+        }
+
+        loadTikTokCovers();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Copy Email with Toast Feedback (uses document.execCommand for iframe compatibility)
+        const copyEmailBtn = document.getElementById('copyEmailBtn');
+        const copyBtnText = document.getElementById('copyBtnText');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }, 2600);
+        }
+
+        copyEmailBtn.addEventListener('click', () => {
+            const email = 'contato@talitaviagens.com.br';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                copyBtnText.textContent = 'Copiado!';
+                showToast('E-mail copiado: ' + email);
+                setTimeout(() => {
+                    copyBtnText.textContent = 'Copiar E-mail de Contato';
+                }, 2200);
+            } catch (err) {
+                showToast('Não foi possível copiar automaticamente.');
+            }
+            document.body.removeChild(tempInput);
+        });
+
+        // Back to Top Button Visibility & Action
+        const backToTopBtn = document.getElementById('backToTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 360) {
+                backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
